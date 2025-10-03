@@ -1,35 +1,67 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// import React from "react";
+// import Animation from "./components/Animation";
+
+// function App() {
+//   return <Animation />;
+// }
+
+// export default App;
+
+
+import React, { useState } from 'react';
+import Animation from './components/Animation';
+import './styles/App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedAnimation, setSelectedAnimation] = useState(1);
+  const [speed, setSpeed] = useState(1); // multiplier
+  const [intensity, setIntensity] = useState(1); // scale / movement
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="app-container">
+      <h1>Oddly Satisfying Animations</h1>
+
+      <div className="sliders">
+        <label>
+          Speed: {speed}x
+          <input
+            type="range"
+            min="0.5"
+            max="2"
+            step="0.1"
+            value={speed}
+            onChange={(e) => setSpeed(e.target.value)}
+          />
+        </label>
+
+        <label>
+          Intensity: {intensity}x
+          <input
+            type="range"
+            min="0.5"
+            max="2"
+            step="0.1"
+            value={intensity}
+            onChange={(e) => setIntensity(e.target.value)}
+          />
+        </label>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+
+      <div className="button-container">
+        {Array.from({ length: 10 }, (_, i) => (
+          <button key={i} onClick={() => setSelectedAnimation(i + 1)}>
+            Animation {i + 1}
+          </button>
+        ))}
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+
+      <Animation
+        selected={selectedAnimation}
+        speed={speed}
+        intensity={intensity}
+      />
+    </div>
+  );
 }
 
-export default App
+export default App;

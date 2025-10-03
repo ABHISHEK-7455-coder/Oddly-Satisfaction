@@ -1,0 +1,43 @@
+:root {
+  --bg-speed: 20s;
+}
+
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+.app-container {
+  text-align: center;
+  /* background: #121212; */
+  /* color: white; */
+  min-height: 100vh;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.sliders label {
+  display: block;
+  margin: 10px;
+}
+
+.button-container {
+  margin: 20px 0;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  background-color: #1f1f1f;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #333;
+}
