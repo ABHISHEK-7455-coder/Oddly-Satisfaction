@@ -1,41 +1,42 @@
-// import React from "react";
-// import Animation from "./components/Animation";
-
-// function App() {
-//   return <Animation />;
-// }
-
-// export default App;
-
-
-import React, { useState } from 'react';
-import Animation from './components/Animation';
-import './styles/App.css';
+import React, { useState } from "react";
+import Animation from "./components/Animation";
+import "./styles/Animation.css";
 
 function App() {
-  const [selectedAnimation, setSelectedAnimation] = useState(1);
-  const [speed, setSpeed] = useState(1); // multiplier
-  const [intensity, setIntensity] = useState(1); // scale / movement
+  const [selected, setSelected] = useState(1);
+  const [speed, setSpeed] = useState(1);
+  const [intensity, setIntensity] = useState(1);
 
   return (
     <div className="app-container">
-      <h1>Oddly Satisfying Animations</h1>
+      <h2>Oddly Satisfying Animation Generator ✨</h2>
 
-      <div className="sliders">
+      <div className="button-container">
+        {["Blob", "Wave", "Spiral", "Particle", "Fluid", "PulseRing", "SwirlMotion", "GeometricBounce", "HexFlow", "BouncingParticle"].map((name, i) => (
+          <button
+            key={i}
+            className={selected === i + 1 ? "active" : ""}
+            onClick={() => setSelected(i + 1)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+
+      <div className="controls">
         <label>
-          Speed: {speed}x
+          Speed:{" "}
           <input
             type="range"
             min="0.5"
-            max="2"
+            max="3"
             step="0.1"
             value={speed}
             onChange={(e) => setSpeed(e.target.value)}
           />
         </label>
-
         <label>
-          Intensity: {intensity}x
+          Intensity:{" "}
           <input
             type="range"
             min="0.5"
@@ -47,19 +48,7 @@ function App() {
         </label>
       </div>
 
-      <div className="button-container">
-        {Array.from({ length: 10 }, (_, i) => (
-          <button key={i} onClick={() => setSelectedAnimation(i + 1)}>
-            Animation {i + 1}
-          </button>
-        ))}
-      </div>
-
-      <Animation
-        selected={selectedAnimation}
-        speed={speed}
-        intensity={intensity}
-      />
+      <Animation selected={selected} speed={speed} intensity={intensity} />
     </div>
   );
 }

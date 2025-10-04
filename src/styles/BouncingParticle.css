@@ -1,0 +1,14 @@
+.bouncing-container {
+  position: relative;
+  /* background: #111; */
+  /* border: 2px solid #00e5ff; */
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px auto;
+}
+
+.particle {
+  position: absolute;
+  background: #00e5ff;
+  border-radius: 50%;
+}

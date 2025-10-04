@@ -1,0 +1,16 @@
+.geo-pattern {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.box {
+  width: 40px;
+  height: 40px;
+  background: #ff4081;
+  animation: bounce 1s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.4) rotate(45deg); }
+}

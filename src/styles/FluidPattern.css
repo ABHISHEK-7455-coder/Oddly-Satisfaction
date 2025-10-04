@@ -1,0 +1,26 @@
+.fluid-pattern {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.fluid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(from 0deg, #43e97b, #38f9d7, #43e97b);
+  border-radius: 50%;
+  filter: blur(20px);
+  opacity: 0.7;
+  animation: fluidMove var(--speed) ease-in-out infinite;
+}
+
+.fluid:nth-child(2) {
+  animation-delay: 1s;
+  background: conic-gradient(from 180deg, #fa709a, #fee140, #fa709a);
+}
+
+@keyframes fluidMove {
+  0%,100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.2); }
+}

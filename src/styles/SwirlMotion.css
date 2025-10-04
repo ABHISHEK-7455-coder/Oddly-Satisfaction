@@ -1,0 +1,11 @@
+.swirl-pattern {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(#00e5ff, #ff4081, #00e5ff);
+  animation: swirl 5s linear infinite;
+}
+@keyframes swirl {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
