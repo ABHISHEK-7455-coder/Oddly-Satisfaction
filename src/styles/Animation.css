@@ -1,40 +1,43 @@
 .animation-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  margin-top: 100px;
-  height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 100px;
+    height: 350px;
 }
 
 .buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
 }
 
 button {
-  background: #222;
-  color: #fff;
-  padding: 0.6rem 1rem;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  transition: 0.3s;
+    background: #222;
+    color: #fff;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
 }
+
 button:hover {
-  background: #00e5ff;
-  color: #000;
+    background: #00e5ff;
+    color: #000;
 }
+
 .active {
-  background: #00e5ff;
-  color: #000;
+    background: #00e5ff;
+    color: #000;
 }
+
 .animation-display {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 250px;
-  width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 250px;
+    width: 100%;
 }

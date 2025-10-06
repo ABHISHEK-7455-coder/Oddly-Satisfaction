@@ -5,8 +5,8 @@
   align-items: center;
 }
 .box {
-  width: 40px;
-  height: 40px;
+  width: 60px;
+  height: 60px;
   background: #ff4081;
   animation: bounce 1s ease-in-out infinite;
 }
